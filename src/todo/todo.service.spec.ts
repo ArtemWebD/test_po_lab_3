@@ -99,4 +99,14 @@ describe('TodoService', () => {
     expect(firstSnapshot).not.toBe(secondSnapshot);
     expect(secondSnapshot).toEqual(firstSnapshot);
   });
+
+  it('protects internal items from external mutation', () => {
+    const service = new TodoService();
+    service.add('first');
+
+    const snapshot = service.list();
+    snapshot[0].text = 'changed outside';
+
+    expect(service.list()[0].text).toBe('first');
+  });
 });
