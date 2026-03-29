@@ -40,4 +40,18 @@ describe('TodoService', () => {
     expect(second.id).toBe(2);
     expect(service.list().map((item) => item.id)).toEqual([1, 2]);
   });
+
+  it('marks an existing todo as done', () => {
+    const service = new TodoService();
+
+    const item = service.add('buy milk');
+    const wasMarked = service.markDone(item.id);
+
+    expect(wasMarked).toBe(true);
+    expect(service.list()[0]).toEqual({
+      id: 1,
+      text: 'buy milk',
+      done: true,
+    });
+  });
 });
