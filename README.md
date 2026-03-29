@@ -57,6 +57,36 @@ $ npm run test:e2e
 $ npm run test:cov
 ```
 
+## Todo CLI (Lab)
+
+This project contains a console TODO list implemented with Nest and developed in small TDD steps.
+
+### Build and run
+
+```bash
+# compile TypeScript
+$ npm run build
+
+# one-shot commands
+$ npm run todo -- add buy milk
+$ npm run todo -- list
+$ npm run todo -- done 1
+$ npm run todo -- remove 1
+$ npm run todo -- clear
+
+# interactive mode
+$ npm run todo
+```
+
+### Supported commands
+
+- `add <text>`
+- `list`
+- `done <id>`
+- `remove <id>`
+- `clear`
+- `exit` (interactive mode only)
+
 ## Deployment
 
 When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
