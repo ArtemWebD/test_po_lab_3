@@ -49,4 +49,8 @@ export class TodoService {
     this.items.splice(itemIndex, 1);
     return true;
   }
+
+  clear(): void {
+    this.items.length = 0;
+  }
 }
