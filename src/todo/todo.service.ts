@@ -5,15 +5,21 @@ export type TodoItem = {
 };
 
 export class TodoService {
+  private readonly items: TodoItem[] = [];
+
   list(): TodoItem[] {
-    return [];
+    return this.items;
   }
 
   add(text: string): TodoItem {
-    return {
+    const item: TodoItem = {
       id: 1,
       text,
       done: false,
     };
+
+    this.items.push(item);
+
+    return item;
   }
 }
