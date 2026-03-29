@@ -34,4 +34,14 @@ export class TodoService {
     item.done = true;
     return true;
   }
+
+  remove(id: number): boolean {
+    const itemIndex = this.items.findIndex((current) => current.id === id);
+    if (itemIndex < 0) {
+      return false;
+    }
+
+    this.items.splice(itemIndex, 1);
+    return true;
+  }
 }
