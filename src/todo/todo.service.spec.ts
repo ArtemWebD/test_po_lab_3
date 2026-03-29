@@ -16,4 +16,18 @@ describe('TodoService', () => {
       done: false,
     });
   });
+
+  it('lists the item after add', () => {
+    const service = new TodoService();
+
+    service.add('buy milk');
+
+    expect(service.list()).toEqual([
+      {
+        id: 1,
+        text: 'buy milk',
+        done: false,
+      },
+    ]);
+  });
 });
