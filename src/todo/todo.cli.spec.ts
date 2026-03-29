@@ -56,4 +56,15 @@ describe('TodoCli', () => {
 
     expect(cli.execute('remove 1')).toBe('Removed #1');
   });
+
+  it('handles clear command', () => {
+    const service = new TodoService();
+    const parser = new TodoCommandParser();
+    const cli = new TodoCli(service, parser);
+
+    cli.execute('add buy milk');
+
+    expect(cli.execute('clear')).toBe('Cleared');
+    expect(cli.execute('list')).toBe('No todos');
+  });
 });
