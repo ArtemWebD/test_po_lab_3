@@ -6,4 +6,14 @@ describe('TodoService', () => {
 
     expect(service.list()).toEqual([]);
   });
+
+  it('adds a todo item', () => {
+    const service = new TodoService();
+
+    expect(service.add('buy milk')).toEqual({
+      id: 1,
+      text: 'buy milk',
+      done: false,
+    });
+  });
 });
