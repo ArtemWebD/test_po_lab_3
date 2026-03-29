@@ -54,4 +54,14 @@ describe('TodoService', () => {
       done: true,
     });
   });
+
+  it('removes an existing todo', () => {
+    const service = new TodoService();
+
+    const item = service.add('buy milk');
+    const wasRemoved = service.remove(item.id);
+
+    expect(wasRemoved).toBe(true);
+    expect(service.list()).toEqual([]);
+  });
 });
