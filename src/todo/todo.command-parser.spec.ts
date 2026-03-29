@@ -39,4 +39,13 @@ describe('TodoCommandParser', () => {
 
     expect(parser.parse('clear')).toEqual({ type: 'clear' });
   });
+
+  it('returns unknown for invalid done id', () => {
+    const parser = new TodoCommandParser();
+
+    expect(parser.parse('done abc')).toEqual({
+      type: 'unknown',
+      raw: 'done abc',
+    });
+  });
 });
