@@ -33,4 +33,10 @@ describe('TodoCommandParser', () => {
       id: 1,
     });
   });
+
+  it('parses clear command', () => {
+    const parser = new TodoCommandParser();
+
+    expect(parser.parse('clear')).toEqual({ type: 'clear' });
+  });
 });
