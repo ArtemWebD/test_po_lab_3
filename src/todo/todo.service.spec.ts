@@ -64,4 +64,12 @@ describe('TodoService', () => {
     expect(wasRemoved).toBe(true);
     expect(service.list()).toEqual([]);
   });
+
+  it('trims todo text on add', () => {
+    const service = new TodoService();
+
+    const item = service.add('  buy milk  ');
+
+    expect(item.text).toBe('buy milk');
+  });
 });
