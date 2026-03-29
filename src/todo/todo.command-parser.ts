@@ -27,11 +27,13 @@ export type TodoCommand =
 @Injectable()
 export class TodoCommandParser {
   parse(input: string): TodoCommand {
-    if (input === 'clear') {
+    const normalizedInput = input.trim();
+
+    if (normalizedInput === 'clear') {
       return { type: 'clear' };
     }
 
-    const removeMatch = input.match(/^remove\s+(\d+)$/);
+    const removeMatch = normalizedInput.match(/^remove\s+(\d+)$/);
     if (removeMatch) {
       return {
         type: 'remove',
@@ -39,7 +41,7 @@ export class TodoCommandParser {
       };
     }
 
-    const doneMatch = input.match(/^done\s+(\d+)$/);
+    const doneMatch = normalizedInput.match(/^done\s+(\d+)$/);
     if (doneMatch) {
       return {
         type: 'done',
@@ -47,20 +49,20 @@ export class TodoCommandParser {
       };
     }
 
-    if (input === 'list') {
+    if (normalizedInput === 'list') {
       return { type: 'list' };
     }
 
-    if (input.startsWith('add ')) {
+    if (normalizedInput.startsWith('add ')) {
       return {
         type: 'add',
-        text: input.slice(4),
+        text: normalizedInput.slice(4),
       };
     }
 
     return {
       type: 'unknown',
-      raw: input,
+      raw: normalizedInput,
     };
   }
 }
