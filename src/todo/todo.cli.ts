@@ -26,6 +26,11 @@ export class TodoCli {
         .join('\n');
     }
 
+    if (command.type === 'done') {
+      const isMarked = this.service.markDone(command.id);
+      return isMarked ? `Done #${command.id}` : `Todo #${command.id} not found`;
+    }
+
     return 'Unknown command';
   }
 }
