@@ -1,3 +1,5 @@
+import { Injectable } from '@nestjs/common';
+
 export type TodoCommand =
   | {
       type: 'add';
@@ -22,6 +24,7 @@ export type TodoCommand =
       raw: string;
     };
 
+@Injectable()
 export class TodoCommandParser {
   parse(input: string): TodoCommand {
     if (input === 'clear') {

@@ -1,9 +1,12 @@
+import { Injectable } from '@nestjs/common';
+
 export type TodoItem = {
   id: number;
   text: string;
   done: boolean;
 };
 
+@Injectable()
 export class TodoService {
   private readonly items: TodoItem[] = [];
   private nextId = 1;

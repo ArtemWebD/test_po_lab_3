@@ -1,6 +1,8 @@
+import { Injectable } from '@nestjs/common';
 import { TodoCommandParser } from './todo.command-parser';
 import { TodoService } from './todo.service';
 
+@Injectable()
 export class TodoCli {
   constructor(
     private readonly service: TodoService,
