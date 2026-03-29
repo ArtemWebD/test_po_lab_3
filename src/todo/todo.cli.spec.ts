@@ -46,4 +46,14 @@ describe('TodoCli', () => {
 
     expect(cli.execute('done 42')).toBe('Todo #42 not found');
   });
+
+  it('handles remove command for existing item', () => {
+    const service = new TodoService();
+    const parser = new TodoCommandParser();
+    const cli = new TodoCli(service, parser);
+
+    cli.execute('add buy milk');
+
+    expect(cli.execute('remove 1')).toBe('Removed #1');
+  });
 });
