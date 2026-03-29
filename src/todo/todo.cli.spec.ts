@@ -67,4 +67,12 @@ describe('TodoCli', () => {
     expect(cli.execute('clear')).toBe('Cleared');
     expect(cli.execute('list')).toBe('No todos');
   });
+
+  it('returns unknown command message', () => {
+    const service = new TodoService();
+    const parser = new TodoCommandParser();
+    const cli = new TodoCli(service, parser);
+
+    expect(cli.execute('abracadabra')).toBe('Unknown command');
+  });
 });
