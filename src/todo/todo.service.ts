@@ -15,7 +15,7 @@ export class TodoService {
   add(text: string): TodoItem {
     const item: TodoItem = {
       id: this.nextId,
-      text,
+      text: text.trim(),
       done: false,
     };
 
