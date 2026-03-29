@@ -9,7 +9,7 @@ export class TodoService {
   private nextId = 1;
 
   list(): TodoItem[] {
-    return this.items;
+    return [...this.items];
   }
 
   add(text: string): TodoItem {
