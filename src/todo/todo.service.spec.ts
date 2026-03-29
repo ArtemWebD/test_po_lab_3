@@ -109,4 +109,14 @@ describe('TodoService', () => {
 
     expect(service.list()[0].text).toBe('first');
   });
+
+  it('counts pending todos', () => {
+    const service = new TodoService();
+    const first = service.add('first');
+    service.add('second');
+
+    service.markDone(first.id);
+
+    expect(service.pendingCount()).toBe(1);
+  });
 });
