@@ -18,4 +18,14 @@ describe('TodoCli', () => {
 
     expect(cli.execute('list')).toBe('No todos');
   });
+
+  it('shows one pending todo in list output', () => {
+    const service = new TodoService();
+    const parser = new TodoCommandParser();
+    const cli = new TodoCli(service, parser);
+
+    cli.execute('add buy milk');
+
+    expect(cli.execute('list')).toBe('#1 [ ] buy milk');
+  });
 });
