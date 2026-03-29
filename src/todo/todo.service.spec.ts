@@ -88,4 +88,15 @@ describe('TodoService', () => {
 
     expect(service.list()).toEqual([]);
   });
+
+  it('returns a new array from list', () => {
+    const service = new TodoService();
+    service.add('first');
+
+    const firstSnapshot = service.list();
+    const secondSnapshot = service.list();
+
+    expect(firstSnapshot).not.toBe(secondSnapshot);
+    expect(secondSnapshot).toEqual(firstSnapshot);
+  });
 });
