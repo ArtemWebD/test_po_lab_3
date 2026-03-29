@@ -28,4 +28,14 @@ describe('TodoCli', () => {
 
     expect(cli.execute('list')).toBe('#1 [ ] buy milk');
   });
+
+  it('handles done command for existing item', () => {
+    const service = new TodoService();
+    const parser = new TodoCommandParser();
+    const cli = new TodoCli(service, parser);
+
+    cli.execute('add buy milk');
+
+    expect(cli.execute('done 1')).toBe('Done #1');
+  });
 });
