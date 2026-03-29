@@ -48,4 +48,10 @@ describe('TodoCommandParser', () => {
       raw: 'done abc',
     });
   });
+
+  it('parses commands with surrounding spaces', () => {
+    const parser = new TodoCommandParser();
+
+    expect(parser.parse('   list   ')).toEqual({ type: 'list' });
+  });
 });
