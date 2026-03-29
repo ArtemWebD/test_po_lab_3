@@ -38,6 +38,11 @@ export class TodoCli {
         : `Todo #${command.id} not found`;
     }
 
+    if (command.type === 'clear') {
+      this.service.clear();
+      return 'Cleared';
+    }
+
     return 'Unknown command';
   }
 }
