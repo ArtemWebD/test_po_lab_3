@@ -30,4 +30,14 @@ describe('TodoService', () => {
       },
     ]);
   });
+
+  it('increments ids for each added item', () => {
+    const service = new TodoService();
+
+    service.add('buy milk');
+    const second = service.add('learn nest');
+
+    expect(second.id).toBe(2);
+    expect(service.list().map((item) => item.id)).toEqual([1, 2]);
+  });
 });
