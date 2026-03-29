@@ -53,4 +53,8 @@ export class TodoService {
   clear(): void {
     this.items.length = 0;
   }
+
+  pendingCount(): number {
+    return this.items.filter((item) => !item.done).length;
+  }
 }
