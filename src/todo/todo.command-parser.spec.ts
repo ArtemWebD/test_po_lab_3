@@ -15,4 +15,13 @@ describe('TodoCommandParser', () => {
 
     expect(parser.parse('list')).toEqual({ type: 'list' });
   });
+
+  it('parses done command with id', () => {
+    const parser = new TodoCommandParser();
+
+    expect(parser.parse('done 2')).toEqual({
+      type: 'done',
+      id: 2,
+    });
+  });
 });
