@@ -6,6 +6,7 @@ export type TodoItem = {
 
 export class TodoService {
   private readonly items: TodoItem[] = [];
+  private nextId = 1;
 
   list(): TodoItem[] {
     return this.items;
@@ -13,12 +14,13 @@ export class TodoService {
 
   add(text: string): TodoItem {
     const item: TodoItem = {
-      id: 1,
+      id: this.nextId,
       text,
       done: false,
     };
 
     this.items.push(item);
+    this.nextId += 1;
 
     return item;
   }
