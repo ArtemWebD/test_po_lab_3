@@ -15,12 +15,19 @@ export type TodoCommand =
       id: number;
     }
   | {
+      type: 'clear';
+    }
+  | {
       type: 'unknown';
       raw: string;
     };
 
 export class TodoCommandParser {
   parse(input: string): TodoCommand {
+    if (input === 'clear') {
+      return { type: 'clear' };
+    }
+
     const removeMatch = input.match(/^remove\s+(\d+)$/);
     if (removeMatch) {
       return {
