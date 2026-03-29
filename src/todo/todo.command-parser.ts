@@ -4,12 +4,19 @@ export type TodoCommand =
       text: string;
     }
   | {
+      type: 'list';
+    }
+  | {
       type: 'unknown';
       raw: string;
     };
 
 export class TodoCommandParser {
   parse(input: string): TodoCommand {
+    if (input === 'list') {
+      return { type: 'list' };
+    }
+
     if (input.startsWith('add ')) {
       return {
         type: 'add',
