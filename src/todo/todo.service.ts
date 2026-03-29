@@ -13,9 +13,14 @@ export class TodoService {
   }
 
   add(text: string): TodoItem {
+    const normalizedText = text.trim();
+    if (!normalizedText) {
+      throw new Error('Todo text cannot be empty');
+    }
+
     const item: TodoItem = {
       id: this.nextId,
-      text: text.trim(),
+      text: normalizedText,
       done: false,
     };
 
