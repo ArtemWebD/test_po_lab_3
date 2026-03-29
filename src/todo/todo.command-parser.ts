@@ -7,12 +7,24 @@ export type TodoCommand =
       type: 'list';
     }
   | {
+      type: 'done';
+      id: number;
+    }
+  | {
       type: 'unknown';
       raw: string;
     };
 
 export class TodoCommandParser {
   parse(input: string): TodoCommand {
+    const doneMatch = input.match(/^done\s+(\d+)$/);
+    if (doneMatch) {
+      return {
+        type: 'done',
+        id: Number(doneMatch[1]),
+      };
+    }
+
     if (input === 'list') {
       return { type: 'list' };
     }
