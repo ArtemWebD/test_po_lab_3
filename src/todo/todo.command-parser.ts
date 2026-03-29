@@ -11,12 +11,24 @@ export type TodoCommand =
       id: number;
     }
   | {
+      type: 'remove';
+      id: number;
+    }
+  | {
       type: 'unknown';
       raw: string;
     };
 
 export class TodoCommandParser {
   parse(input: string): TodoCommand {
+    const removeMatch = input.match(/^remove\s+(\d+)$/);
+    if (removeMatch) {
+      return {
+        type: 'remove',
+        id: Number(removeMatch[1]),
+      };
+    }
+
     const doneMatch = input.match(/^done\s+(\d+)$/);
     if (doneMatch) {
       return {
