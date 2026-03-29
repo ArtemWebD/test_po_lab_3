@@ -24,4 +24,14 @@ export class TodoService {
 
     return item;
   }
+
+  markDone(id: number): boolean {
+    const item = this.items.find((current) => current.id === id);
+    if (!item) {
+      return false;
+    }
+
+    item.done = true;
+    return true;
+  }
 }
