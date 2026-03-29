@@ -1,0 +1,13 @@
+import { TodoCommandParser } from './todo.command-parser';
+import { TodoCli } from './todo.cli';
+import { TodoService } from './todo.service';
+
+describe('TodoCli', () => {
+  it('handles add command', () => {
+    const service = new TodoService();
+    const parser = new TodoCommandParser();
+    const cli = new TodoCli(service, parser);
+
+    expect(cli.execute('add buy milk')).toBe('Added #1: buy milk');
+  });
+});
