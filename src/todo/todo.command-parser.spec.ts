@@ -9,4 +9,10 @@ describe('TodoCommandParser', () => {
       text: 'buy milk',
     });
   });
+
+  it('parses list command', () => {
+    const parser = new TodoCommandParser();
+
+    expect(parser.parse('list')).toEqual({ type: 'list' });
+  });
 });
