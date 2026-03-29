@@ -38,4 +38,12 @@ describe('TodoCli', () => {
 
     expect(cli.execute('done 1')).toBe('Done #1');
   });
+
+  it('returns not found for done command with unknown id', () => {
+    const service = new TodoService();
+    const parser = new TodoCommandParser();
+    const cli = new TodoCli(service, parser);
+
+    expect(cli.execute('done 42')).toBe('Todo #42 not found');
+  });
 });
