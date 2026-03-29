@@ -31,6 +31,13 @@ export class TodoCli {
       return isMarked ? `Done #${command.id}` : `Todo #${command.id} not found`;
     }
 
+    if (command.type === 'remove') {
+      const isRemoved = this.service.remove(command.id);
+      return isRemoved
+        ? `Removed #${command.id}`
+        : `Todo #${command.id} not found`;
+    }
+
     return 'Unknown command';
   }
 }
