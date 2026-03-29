@@ -10,4 +10,12 @@ describe('TodoCli', () => {
 
     expect(cli.execute('add buy milk')).toBe('Added #1: buy milk');
   });
+
+  it('handles list command when empty', () => {
+    const service = new TodoService();
+    const parser = new TodoCommandParser();
+    const cli = new TodoCli(service, parser);
+
+    expect(cli.execute('list')).toBe('No todos');
+  });
 });
