@@ -15,6 +15,17 @@ export class TodoCli {
       return `Added #${item.id}: ${item.text}`;
     }
 
+    if (command.type === 'list') {
+      const items = this.service.list();
+      if (items.length === 0) {
+        return 'No todos';
+      }
+
+      return items
+        .map((item) => `#${item.id} [${item.done ? 'x' : ' '}] ${item.text}`)
+        .join('\n');
+    }
+
     return 'Unknown command';
   }
 }
