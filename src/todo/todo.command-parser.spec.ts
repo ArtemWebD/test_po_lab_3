@@ -24,4 +24,13 @@ describe('TodoCommandParser', () => {
       id: 2,
     });
   });
+
+  it('parses remove command with id', () => {
+    const parser = new TodoCommandParser();
+
+    expect(parser.parse('remove 1')).toEqual({
+      type: 'remove',
+      id: 1,
+    });
+  });
 });
