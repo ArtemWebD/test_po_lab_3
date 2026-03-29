@@ -78,4 +78,14 @@ describe('TodoService', () => {
 
     expect(() => service.add('   ')).toThrow('Todo text cannot be empty');
   });
+
+  it('clears all todos', () => {
+    const service = new TodoService();
+
+    service.add('first');
+    service.add('second');
+    service.clear();
+
+    expect(service.list()).toEqual([]);
+  });
 });
