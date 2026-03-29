@@ -72,4 +72,10 @@ describe('TodoService', () => {
 
     expect(item.text).toBe('buy milk');
   });
+
+  it('throws when todo text is empty', () => {
+    const service = new TodoService();
+
+    expect(() => service.add('   ')).toThrow('Todo text cannot be empty');
+  });
 });
